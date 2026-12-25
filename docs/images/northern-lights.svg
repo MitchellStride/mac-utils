@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 156" width="560" height="156" role="img" aria-label="PulseBar Northern Lights simulation with two LEDs">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#182843"/><stop offset="1" stop-color="#080f1e"/>
+    </linearGradient>
+    <radialGradient id="lens" cx=".4" cy=".3" r=".7">
+      <stop stop-color="#fff" stop-opacity=".65"/><stop offset=".35" stop-color="#fff" stop-opacity=".18"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#01081b" stop-opacity=".23"/>
+    </radialGradient>
+    <filter id="bloom" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="15"/></filter>
+  </defs>
+  <rect width="560" height="156" rx="24" fill="url(#sky)"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+    <text x="32" y="42" fill="#72eed6" font-size="12" font-weight="600" letter-spacing="2.5">PULSEBAR</text>
+    <text x="31" y="82" fill="white" font-size="30" font-weight="600" letter-spacing="-.7">Northern Lights</text>
+    <text x="32" y="112" fill="#a6bbd6" font-size="15">18-second preview</text>
+  </g>
+  <rect x="331" y="24" width="194" height="106" rx="53" fill="#060f20" stroke="#354962" stroke-width="2"/>
+    <g transform="translate(385 77)">
+      <circle r="35" fill="#060f20" stroke="#263957" stroke-width="2"/>
+      <g fill="#188cc8">
+        <animate attributeName="fill" values="#17263c;#172940;#17324a;#173f5a;#17506f;#176385;#17779e;#168bb6;#169ecc;#16afe1;#16bcf1;#16c5fb;#16c8ff;#16c8ff;#16c8ff;#16c8ff;#16c8ff;#16c8ff;#16c8ff;#1bb9ff;#1faaff;#249cff;#288dff;#2d7eff;#316fff;#3660ff;#3a51ff;#3f43ff;#4334ff;#4825ff;#4c16ff;#4825ff;#4334ff;#3f43ff;#3a51ff;#3660ff;#316fff;#2d7eff;#288dff;#249cff;#1faaff;#1ab9ff;#16c8ff;#18c7fe;#1ec4fc;#27bff8;#33b8f2;#42b0ec;#52a7e5;#649ddd;#7793d5;#8b89cd;#9e7ec5;#b174bd;#c36ab5;#d361ae;#e259a8;#ee52a2;#f74d9e;#fd4a9c;#ff499b;#ff5092;#ff5888;#ff5f7f;#ff6676;#ff6e6c;#ff7563;#ff7c5a;#ff8450;#ff8b47;#ff923e;#ff9a34;#ffa12b;#ff9a34;#ff923e;#ff8b47;#ff8450;#ff7c5a;#ff7563;#ff6e6c;#ff6676;#ff5f7f;#ff5888;#ff5092;#ff499b;#fb489a;#ef4598;#dd4195;#c73b92;#ae358d;#932f89;#782885;#5f2280;#491c7d;#37187a;#2b1578;#271477;#271879;#26247d;#253685;#234f8f;#216b9b;#208aa8;#1ea8b4;#1cc4c0;#1addca;#19efd2;#18fbd6;#18ffd8;#18fbd6;#19efd2;#1addca;#1cc4c0;#1ea8b4;#208aa8;#216b9b;#234f8f;#253685;#26247d;#271879;#271477;#271477;#271477;#271477;#271477;#271477;#271477;#271677;#271c78;#27257a;#27327b;#27407d;#265180;#266382;#267685;#268a88;#269d8b;#26b08e;#26c290;#25d393;#25e195;#25ee96;#25f798;#25fd99;#25ff99;#24f6a2;#24ecaa;#23e3b3;#23dabb;#22d0c4;#22c7cc;#21bed5;#20b4dd;#20abe6;#1fa2ee;#1f98f7;#1e8fff;#1f98f7;#1fa2ee;#20abe6;#20b4dd;#21bed5;#22c7cc;#22d0c4;#23dabb;#23e3b3;#24ecaa;#24f6a2;#25ff99;#29ff99;#35ff9b;#47ff9d;#5eff9f;#77ffa2;#92ffa5;#adffa7;#c6ffaa;#ddffac;#efffae;#fbffb0;#ffffb0;#fdffb0;#f7feb0;#effdb0;#e3fcb0;#d6fbb0;#c6fab0;#b5f8b0;#a3f6b0;#91f5b0;#7ff3af;#6df1af;#5cefaf;#4ceeaf;#3fedaf;#33ecaf;#2bebaf;#25eaaf;#23eaaf;#23e8ae;#23e3ab;#22dba6;#21d1a0;#21c599;#20b791;#1fa888;#1e987f;#1d8876;#1c786c;#1b6863;#1a595a;#194b52;#193f4b;#183545;#172d40;#17283d;#17263c" dur="18s" repeatCount="indefinite"/>
+        <circle r="32" opacity=".58" filter="url(#bloom)"/>
+        <circle r="22"/>
+      </g>
+      <circle r="22" fill="url(#lens)"/>
+    </g>
+    <g transform="translate(471 77)">
+      <circle r="35" fill="#060f20" stroke="#263957" stroke-width="2"/>
+      <g fill="#188cc8">
+        <animate attributeName="fill" values="#17263c;#17263c;#17263c;#17263c;#17263c;#17263c;#17263c;#182640;#1b254a;#1f245a;#25226f;#2b2085;#321e9e;#381cb6;#3e1acc;#4419e1;#4817f1;#4b16fb;#4c16ff;#4825ff;#4334ff;#3f43ff;#3a51ff;#3660ff;#316fff;#2d7eff;#288dff;#249cff;#1faaff;#1bb9ff;#16c8ff;#1ab9ff;#1faaff;#249cff;#288dff;#2d7eff;#316fff;#3660ff;#3a51ff;#3f43ff;#4334ff;#4825ff;#4c16ff;#4e17fd;#521bf8;#5920ef;#6328e4;#6e30d7;#7a3ac8;#8845b8;#9750a7;#a65c95;#b46783;#c37272;#d17d62;#dd8753;#e88f46;#f2973b;#f99c32;#fda02d;#ffa12b;#ff9a34;#ff923e;#ff8b47;#ff8450;#ff7c5a;#ff7563;#ff6e6c;#ff6676;#ff5f7f;#ff5888;#ff5092;#ff499b;#ff5092;#ff5888;#ff5f7f;#ff6676;#ff6e6c;#ff7563;#ff7c5a;#ff8450;#ff8b47;#ff923e;#ff9a34;#ffa12b;#fa9f2c;#ec982f;#d88d34;#be803a;#a17140;#826248;#63524f;#464355;#2c365b;#182b60;#0a2463;#052264;#052264;#052264;#052264;#052264;#052264;#052264;#082367;#12266e;#212a7b;#342f8b;#4b369d;#633db2;#7c43c6;#934ad8;#a64fe8;#b553f5;#bf56fc;#c257ff;#bf56fc;#b553f5;#a64fe8;#934ad8;#7c43c6;#643db2;#4b369d;#342f8b;#212a7b;#12266e;#082367;#052264;#052365;#062669;#072a6f;#083078;#0a3781;#0b3e8c;#0d4798;#0f4fa5;#1259b2;#1462be;#166acb;#1873d7;#197ae2;#1b81eb;#1c87f4;#1d8bfa;#1e8efe;#1e8fff;#1f98f7;#1fa2ee;#20abe6;#20b4dd;#21bed5;#22c7cc;#22d0c4;#23dabb;#23e3b3;#24ecaa;#24f6a2;#25ff99;#24f6a2;#24ecaa;#23e3b3;#23dabb;#22d0c4;#22c7cc;#21bed5;#20b4dd;#20abe6;#1fa2ee;#1f98f7;#1e8fff;#228efc;#2f8af5;#4184ea;#587ddd;#7375cd;#8f6dbd;#aa65ac;#c55d9c;#dc568f;#ee5084;#fb4c7d;#ff4b7a;#fd4c7a;#f7507c;#ef577e;#e35f81;#d66984;#c67488;#b5808c;#a38d90;#919b95;#7fa899;#6db59d;#5cc1a1;#4ccca5;#3fd6a8;#33deab;#2be5ad;#25e9af;#23eaaf;#23e8ae;#23e3ab;#22dba6;#21d1a0;#21c599;#20b791;#1fa888;#1e987f;#1d8876;#1c786c;#1b6863;#1a595a;#194b52;#193f4b;#183545;#172d40;#17283d;#17263c" dur="18s" repeatCount="indefinite"/>
+        <circle r="32" opacity=".58" filter="url(#bloom)"/>
+        <circle r="22"/>
+      </g>
+      <circle r="22" fill="url(#lens)"/>
+    </g>
+  <rect x="32" y="129" width="225" height="3" rx="1.5" fill="#31435d"/>
+  <rect x="32" y="129" width="0" height="3" rx="1.5" fill="#72eed6"><animate attributeName="width" from="0" to="225" dur="18s" repeatCount="indefinite"/></rect>
+</svg>

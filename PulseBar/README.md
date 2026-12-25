@@ -2,6 +2,8 @@
 
 A two-dot menu bar controller for [SidePulse Dot](https://sidepulse.io/). It runs locally on Apple Silicon Macs with macOS 13 or later. No driver, account or network connection is required for the lights.
 
+![Simulation of both LEDs during Northern Lights](../docs/images/northern-lights.svg)
+
 ## First run
 
 1. From the root of mac-utils run `zsh build.sh`. Move `build/PulseBar.app` to Applications or your own Applications folder before opening it.
