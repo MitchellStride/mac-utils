@@ -16,7 +16,7 @@ Click the diagonal arrows to switch your main display between **Default (1408 ×
 
 ## <img src="docs/images/pulsebar.png" width="32" height="32" align="center" alt=""> PulseBar
 
-Follow local Codex tasks on a SidePulse Dot. Cyan means working, amber means input needed, and green marks the end of a turn. Adjust brightness or play the **Northern Lights** demo from the menu bar. [Setup and controls](PulseBar/README.md) · [Windows companion](PulseBar/Windows/README.md)
+Follow local Codex tasks on a SidePulse Dot. Cyan means working, amber means input needed, and green marks the end of a turn. Adjust brightness, play the **Northern Lights** demo or turn on **Work Mode** for direct USB control with storage disabled. [Setup and controls](PulseBar/README.md) · [Windows companion](PulseBar/Windows/README.md)
 
 ## Install or build
 

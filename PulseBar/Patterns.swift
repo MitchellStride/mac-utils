@@ -47,11 +47,21 @@ enum Light: String, CaseIterable {
         return "brightness \(level)\n\(body)\n"
     }
     static let demoSeconds = 18
+
+    static func validate(_ program: String) throws -> [UInt8] {
+        let data = Array(program.utf8)
+        guard (1...512).contains(data.count), data.allSatisfy({ $0 == 10 || (32...126).contains($0) }),
+              data.filter({ $0 == 10 }).count + (data.last == 10 ? 0 : 1) <= 20 else {
+            throw DotError("A Dot program must be ASCII, at most 512 bytes and 20 lines.")
+        }
+        return data
+    }
 }
 
 struct Dot: Equatable {
     let root: URL
     let firmware: String
+    let serial: String
 
     static func detect() -> Dot? {
         // Read the kernel mount table even when Disk Arbitration is still populating its cache.
@@ -76,25 +86,24 @@ struct Dot: Equatable {
         defer { try? file.close() }
         guard let bytes = try? file.read(upToCount: 4096) else { return nil }
         let rows = String(decoding: bytes, as: UTF8.self).split(whereSeparator: \.isNewline)
-        guard rows.contains(where: { $0.hasPrefix("serial SPD-") }),
+        guard let serial = rows.first(where: { $0.hasPrefix("serial SPD-") })?.split(separator: " ").last,
               rows.contains(where: { $0.hasPrefix("leds_applies ") }),
               let version = rows.first(where: { $0.hasPrefix("app_version ") })?.split(separator: " ").last,
               version.count < 24,
               (try? volume.appendingPathComponent("LEDS.LED").resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey]))
                 .map({ $0.isRegularFile == true && $0.isSymbolicLink != true }) == true else { return nil }
-        return Dot(root: volume, firmware: version.trimmingCharacters(in: .whitespacesAndNewlines))
+        return Dot(root: volume, firmware: version.trimmingCharacters(in: .whitespacesAndNewlines), serial: String(serial))
     }
 
     func send(_ program: String) throws {
-        guard !program.isEmpty, program.utf8.count <= 512, program.data(using: .ascii) != nil,
-              program.split(separator: "\n", omittingEmptySubsequences: false).count - (program.hasSuffix("\n") ? 1 : 0) <= 20,
-              Self.inspect(root) == self else { throw CocoaError(.fileWriteInvalidFileName) }
+        let bytes = try Light.validate(program)
+        guard Self.inspect(root) == self else { throw CocoaError(.fileWriteInvalidFileName) }
         // Never create, rename or replace a file on the virtual FAT volume.
         let path = root.appendingPathComponent("LEDS.LED").path
         let fd = open(path, O_WRONLY | O_TRUNC | O_NOFOLLOW | O_CLOEXEC)
         guard fd >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
         let handle = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
-        try handle.write(contentsOf: Data(program.utf8))
+        try handle.write(contentsOf: Data(bytes))
         try handle.synchronize()
         try handle.close()
     }

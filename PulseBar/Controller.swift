@@ -2,7 +2,8 @@ import AppKit
 import ServiceManagement
 
 final class Controller: ObservableObject {
-    @Published private(set) var dot: Dot?
+    @Published private(set) var dot: DotConnection?
+    @Published private(set) var switching = false
     @Published private(set) var problem: String?
     @Published private(set) var preview: Light?
     @Published private(set) var state: Light = .off
@@ -18,6 +19,9 @@ final class Controller: ObservableObject {
     private var endPreview: Timer?
     private var last: String?
     private var revision = 0
+    private var discovery = 0
+    private var usbTimer: Timer?
+    private var lastPorts: [DotUSB] = []
     private var recent = Signals.Snapshot()
     var onChange: (() -> Void)?
 
@@ -36,19 +40,74 @@ final class Controller: ObservableObject {
         for event in [NSWorkspace.didMountNotification, NSWorkspace.didUnmountNotification, NSWorkspace.didWakeNotification] {
             center.addObserver(self, selector: #selector(rescan), name: event, object: nil)
         }
+        // Storage-free devices do not generate volume notifications. Poll just the registry
+        // identities and open the USB device only when a connection changes.
+        lastPorts = DotUSB.all()
+        usbTimer = Timer.scheduledTimer(withTimeInterval: 3, repeats: true) { [weak self] _ in
+            guard let self, !self.switching else { return }
+            let ports = DotUSB.all()
+            if ports != self.lastPorts {
+                self.lastPorts = ports
+                self.rescan()
+            }
+        }
+        usbTimer?.tolerance = 0.6
         refresh()
         rescan()
     }
 
     @objc func rescan() {
+        guard !switching else { return }
+        discovery += 1
+        let ticket = discovery
         queue.async {
-            let found = Dot.detect()
+            let found = DotConnection.scan()
             DispatchQueue.main.async {
+                guard ticket == self.discovery else { return }
                 self.dot = found
                 self.last = nil
                 self.problem = nil
                 if found == nil { self.cancelPreview() }
                 self.refresh()
+            }
+        }
+    }
+
+    func setWorkMode(_ enabled: Bool) {
+        guard let target = dot, target.canSwitch, target.workMode != enabled, !switching else { return }
+        let dialog = NSAlert()
+        dialog.messageText = enabled ? "Turn on Work Mode?" : "Restore the Dot’s USB drive?"
+        dialog.informativeText = enabled
+            ? "Close any open files on the Dot. PulseBar will eject its drive, disable USB storage and reconnect the LEDs directly. This setting follows the Dot to all devices. Turn it off for iPhone or file-based controls. Use only where this USB accessory is permitted."
+            : "The Dot will reconnect with storage enabled on this Mac and future devices. Use a computer that allows USB storage."
+        dialog.addButton(withTitle: enabled ? "Turn On Work Mode" : "Restore Drive")
+        dialog.addButton(withTitle: "Cancel")
+        NSApp.activate(ignoringOtherApps: true)
+        guard dialog.runModal() == .alertFirstButtonReturn, dot == target else { return }
+        switching = true
+        cancelPreview()
+        discovery += 1
+        revision += 1
+        last = nil
+        problem = nil
+        queue.async {
+            let result = Result { try target.switching(workMode: enabled) }
+            let detected: DotConnection?
+            let issue: String?
+            switch result {
+            case .success(let connection):
+                detected = connection
+                issue = nil
+            case .failure(let error):
+                detected = DotConnection.scan()
+                issue = error.localizedDescription
+            }
+            DispatchQueue.main.async {
+                self.dot = detected
+                self.lastPorts = DotUSB.all()
+                self.switching = false
+                self.refresh()
+                if let issue { self.alert("Check Work Mode", issue) }
             }
         }
     }
@@ -67,7 +126,7 @@ final class Controller: ObservableObject {
     private func render() {
         state = preview ?? (paused ? .off : recent.state)
         onChange?()
-        guard let target = dot else { return }
+        guard !switching, let target = dot, target.canDisplay else { return }
         let command = state.program(percent: Int(brightness))
         guard last != command else { return }
         last = command
@@ -80,8 +139,8 @@ final class Controller: ObservableObject {
             } catch {
                 DispatchQueue.main.async {
                     guard request == self.revision, target == self.dot else { return }
-                    self.last = nil
-                    self.problem = "Write failed. Check removable volume access or reconnect the Dot."
+                    self.problem = target.volume == nil ? error.localizedDescription :
+                        "Write failed. Check removable volume access or reconnect the Dot."
                 }
             }
         }
@@ -168,9 +227,10 @@ final class Controller: ObservableObject {
 
     func stop() {
         watcher?.cancel()
+        usbTimer?.invalidate()
         expiry?.invalidate()
         endPreview?.invalidate()
-        if let target = dot { queue.sync { try? target.send("off\n") } }
+        if !switching, let target = dot, target.canDisplay { queue.sync { try? target.send("off\n") } }
     }
 
     private func alert(_ title: String, _ message: String) {

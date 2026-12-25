@@ -7,10 +7,20 @@ A two-dot menu bar controller for [SidePulse Dot](https://sidepulse.io/). It run
 ## First run
 
 1. From the root of mac-utils run `zsh build.sh`. Move `build/PulseBar.app` to Applications or your own Applications folder before opening it.
-2. Plug in the Dot with USB storage enabled. Allow PulseBar access to removable volumes if macOS asks. The popover should show the firmware version.
+2. Plug in the Dot. Allow PulseBar access to removable volumes if macOS asks. The popover should show the firmware version.
 3. Click **Northern Lights** for an 18-second sweep through blue, violet, gold and mint. The three buttons underneath preview the status patterns for eight seconds each. The previous mode resumes automatically.
 4. Choose **Connect Codex**. Review the changes, then start a fresh local Codex session. Open `/hooks` in Codex and review the PulseBar commands before trusting them. Automatic hooks are skipped until trusted. The app can still receive manual signals.
 5. Choose **Open at Login** if you want the app to run after signing in. Keep **Follow Codex** enabled. **Lights Off** pauses automatic updates until you turn them back on.
+
+## Work Mode
+
+**Work Mode** switches a compatible SidePulse Dot between its normal USB drive and direct USB LED control. This setting is saved on the Dot and follows it between devices. It only changes the storage interface. USB hardware and software policies still apply. Use it on a managed computer only with permission.
+
+1. On your Mac, close any files on the Dot and connect only one Dot. Switch **Work Mode** on and confirm. PulseBar requests a normal eject of the matching disk, then asks the Dot to save the setting and reconnect. An eject failure stops the change.
+2. Leave it plugged in while PulseBar verifies the same serial and the active and stored settings. The first time you switch modes, macOS may treat the Dot as a new USB accessory. If you recognize it, approve that connection on the unlocked Mac. **Direct USB** means there is no mounted drive. Codex, brightness and previews use the USB LED interface.
+3. Before using iPhone lights or the Windows file-based companion, turn **Work Mode** off on a Mac that allows removable storage. Confirm **Restore Drive** and wait for the drive to return.
+
+If verification times out during a macOS accessory prompt, dismiss the alert, finish the connection and use the refresh arrow. PulseBar also checks for USB arrivals every three seconds. If the mode is unavailable, check that only one Dot is connected and check firmware support. If the response is uncertain, reconnect the Dot and check the displayed mode before retrying. PulseBar never rewrites the startup pattern or installs firmware. See [Apple's accessory guide](https://support.apple.com/en-us/102282), the vendor's [Dot storage documentation](https://github.com/inteliwear/sidepulse#usb-storage-on-sidepulse-dot) and [firmware notes](https://github.com/inteliwear/sidepulse/blob/main/firmware/README.md).
 
 ## Reading the lights
 
@@ -40,9 +50,9 @@ For scripts, replace the application path if needed.
 
 ## Device and troubleshooting
 
-- The app looks for the first mounted PulseDot or SidePulseDot volume with the expected status fields. It writes only to the existing `LEDS.LED`. It never changes the startup program or firmware. Eject the volume in Finder before moving the Dot between devices.
+- In drive mode the app looks for a mounted PulseDot or SidePulseDot volume with the expected status fields. It writes patterns to the existing `LEDS.LED`. Eject any mounted volume in Finder before moving the Dot between devices.
 - Use the refresh arrow after granting removable volume access. Avoid running multiple LED controllers at once. USB storage must stay enabled for file control.
-- Run `zsh PulseBar/test.sh` to check the program sizes, simulated volume, state priorities and Codex merge with temporary fixtures. Add `--detect` for a read-only hardware check.
+- Run `zsh PulseBar/test.sh` to check program sizes, a simulated volume, state priorities, the Codex merge and simulated USB transfers including busy disks, failed writes and lost acknowledgements. Add `--detect` for a read-only hardware check.
 
 ## Other devices
 

@@ -88,7 +88,9 @@ try Data("bad json".utf8).write(to: codex.hooks)
 reject { try codex.configure(true) }
 let untouched = try String(contentsOf: codex.guide, encoding: .utf8)
 assert(untouched == userGuide)
+try checkDotProtocol()
 print("All PulseBar checks passed.")
 if CommandLine.arguments.contains("--detect") {
-    print("Read-only device check:", Dot.detect()?.firmware ?? "not detected")
+    let connection = DotConnection.scan()
+    print("Read-only device check:", connection?.firmware ?? "not detected", connection?.modeDetail ?? "")
 }

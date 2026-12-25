@@ -31,7 +31,7 @@ private extension Light {
 
 private struct Panel: View {
     @ObservedObject var control: Controller
-    private var connected: Bool { control.dot != nil }
+    private var connected: Bool { control.dot?.canDisplay == true }
     private var showingDemo: Bool { control.preview == .demo }
 
     var body: some View {
@@ -59,6 +59,25 @@ private struct Panel: View {
             }
             if let issue = control.problem {
                 Text(issue).font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
+            }
+            HStack(spacing: 10) {
+                Image(systemName: control.dot?.workMode == true ? "briefcase.fill" : "briefcase")
+                    .foregroundStyle(control.dot?.workMode == true ? Color.accentColor : .secondary)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Work Mode").fontWeight(.medium)
+                    Text(control.switching ? "Reconnecting the Dot…" :
+                         control.dot?.modeDetail ?? "Connect a Dot to change USB storage")
+                        .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer()
+                if control.switching {
+                    ProgressView().controlSize(.small)
+                } else {
+                    Toggle("Work Mode", isOn: Binding(get: { control.dot?.workMode == true }, set: control.setWorkMode))
+                        .labelsHidden().toggleStyle(.switch).controlSize(.small)
+                        .disabled(control.dot?.canSwitch != true)
+                        .help("Turn USB storage off on the Dot and control the LEDs directly.")
+                }
             }
             HStack(spacing: 8) {
                 Image(systemName: "sun.min")
@@ -111,6 +130,7 @@ private struct Panel: View {
                 Button("Quit", action: { NSApp.terminate(nil) }).buttonStyle(.plain).keyboardShortcut("q")
             }.font(.callout).foregroundStyle(.secondary)
         }
+        .disabled(control.switching)
         .padding(16).frame(width: 340).fixedSize(horizontal: false, vertical: true)
     }
 }
@@ -161,6 +181,10 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
         if !panel.isShown { toggle() }
         return false
+    }
+
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        control.switching ? .terminateCancel : .terminateNow
     }
 
     func applicationWillTerminate(_ notification: Notification) { control.stop() }
