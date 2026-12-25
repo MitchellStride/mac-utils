@@ -1,6 +1,6 @@
 # mac-utils
 
-Three lightweight menu bar apps for Apple Silicon Macs running macOS 13 or later, built with Swift and AppKit.
+Four lightweight menu bar apps for Apple Silicon Macs running macOS 13 or later, built with Swift and AppKit.
 
 Playing RuneLite on a MacBook Neo? Switch to F-key shortcuts and fit a video beside the game, then switch back to media controls and your everyday resolution when you’re done.
 
@@ -18,10 +18,14 @@ Click the diagonal arrows to switch your main display between **Default (1408 ×
 
 Follow local Codex tasks on a SidePulse Dot. Cyan means working, amber means input needed, and green marks the end of a turn. Adjust brightness, play the **Northern Lights** demo or turn on **Work Mode** for direct USB control with storage disabled. [Setup and controls](PulseBar/README.md) · [Windows companion](PulseBar/Windows/README.md)
 
+## PulseRelay
+
+Use the official SidePulse app and its own light profiles while tracking visible activity in the ChatGPT desktop app. PulseRelay checks for question, approval and running controls using read-only Accessibility calls. It works alongside the official Codex hooks. Leave PulseBar closed while SidePulse controls the Dot. [Setup, privacy and limitations](PulseRelay/README.md)
+
 ## Install or build
 
 Unzip the app, move it to **Applications**, and open it. PixelShift enables **Open at Login** on first launch. You can change it from the menu or approve it in System Settings if prompted.
 
-With Xcode Command Line Tools installed, run `zsh build.sh` to create all three apps and their ad-hoc signed ZIPs in `build/`.
+With Xcode Command Line Tools installed, run `zsh build.sh` to create all four apps and their ad-hoc signed ZIPs in `build/`.
 
 [Releases](https://github.com/MitchellStride/mac-utils/releases)

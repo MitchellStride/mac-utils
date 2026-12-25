@@ -28,6 +28,12 @@ jobs:
         with:
           name: PulseBar-Apple-Silicon
           path: build/PulseBar-Apple-Silicon.zip
+      - name: Check PulseRelay
+        run: zsh PulseRelay/test.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PulseRelay-Apple-Silicon
+          path: build/PulseRelay-Apple-Silicon.zip
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build
@@ -45,4 +51,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" release/*.zip --prerelease --title "mac-utils $TAG" --notes "Apple Silicon macOS build. Ad-hoc signed, not notarized. Includes Function Keys, PixelShift and PulseBar."
+        run: gh release create "$TAG" release/*.zip --prerelease --title "mac-utils $TAG" --notes "Apple Silicon macOS build. Ad-hoc signed, not notarized. Includes Function Keys, PixelShift, PulseBar and PulseRelay."
