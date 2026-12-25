@@ -18,7 +18,7 @@ A two-dot menu bar controller for [SidePulse Dot](https://sidepulse.io/). It run
 
 1. On your Mac, close any files on the Dot and connect only one Dot. Switch **Work Mode** on and confirm. PulseBar requests a normal eject of the matching disk, then asks the Dot to save the setting and reconnect. An eject failure stops the change.
 2. Leave it plugged in while PulseBar verifies the same serial and the active and stored settings. The first time you switch modes, macOS may treat the Dot as a new USB accessory. If you recognize it, approve that connection on the unlocked Mac. **Direct USB** means there is no mounted drive. Codex, brightness and previews use the USB LED interface.
-3. Before using iPhone lights or the Windows file-based companion, turn **Work Mode** off on a Mac that allows removable storage. Confirm **Restore Drive** and wait for the drive to return.
+3. For a Windows PC with WinUSB, leave **Work Mode** on and use the [Windows companion](Windows/README.md). Before using iPhone lights or another file-based controller, turn **Work Mode** off on a Mac that allows removable storage. Confirm **Restore Drive** and wait for the drive to return.
 
 If verification times out during a macOS accessory prompt, dismiss the alert, finish the connection and use the refresh arrow. PulseBar also checks for USB arrivals every three seconds. If the mode is unavailable, check that only one Dot is connected and check firmware support. If the response is uncertain, reconnect the Dot and check the displayed mode before retrying. PulseBar never rewrites the startup pattern or installs firmware. See [Apple's accessory guide](https://support.apple.com/en-us/102282), the vendor's [Dot storage documentation](https://github.com/inteliwear/sidepulse#usb-storage-on-sidepulse-dot) and [firmware notes](https://github.com/inteliwear/sidepulse/blob/main/firmware/README.md).
 
@@ -56,7 +56,7 @@ For scripts, replace the application path if needed.
 
 ## Other devices
 
-- For Windows, use the independent [PowerShell companion](Windows/README.md). Its integration runs on that PC.
+- For Windows, use the independent [PowerShell companion](Windows/README.md). It supports a normal mounted drive and direct WinUSB control in Work Mode.
 - On a USB-C iPhone with iOS 27 or later, use the [SidePulse Dot app](https://apps.apple.com/us/app/sidepulse-dot/id6783052325) for patterns and Apple Shortcuts. For remote push from a computer, the [vendor's CLI and pairing flow](https://sidepulse.io/setup) are separate from PulseBar. Background updates depend on iOS.
 
 [LED format](https://github.com/inteliwear/sidepulse/blob/main/LEDS_FORMAT.md) · [Codex hooks](https://developers.openai.com/codex/hooks/) · [Global instructions](https://developers.openai.com/codex/guides/agents-md/)

@@ -1,0 +1,45 @@
+name: PulseBar for Windows
+on:
+  push:
+    branches: [main, pulsebar]
+    paths: ['PulseBar/Windows/**', '.github/workflows/pulsebar-windows.yml']
+  pull_request:
+    paths: ['PulseBar/Windows/**', '.github/workflows/pulsebar-windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    defaults:
+      run:
+        working-directory: PulseBar/Windows
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Windows PowerShell 5.1 tests
+        shell: powershell
+        run: .\Test-PulseBar.ps1
+      - name: PowerShell 7 tests
+        shell: pwsh
+        run: .\Test-PulseBar.ps1
+      - name: Native discovery and hooks on a runner without a Dot
+        shell: powershell
+        run: |
+          Add-Type -Path .\WinUsbDot.cs
+          if ($null -ne [PulseBar.WinUsbDot]::Open()) { throw 'Unexpected hardware' }
+          $env:CODEX_HOME = Join-Path $env:RUNNER_TEMP 'isolated-codex'
+          .\PulseBar.ps1 -Action Install
+          .\PulseBar.ps1 -Action Install
+          $hooks = Get-Content -Raw "$env:CODEX_HOME\hooks.json" | ConvertFrom-Json
+          if ($hooks.hooks.Stop.Count -ne 1) { throw 'Unexpected hook count' }
+          $out = '{}' | powershell.exe -NoProfile -NonInteractive -File .\PulseBar.ps1 -Action Done -Hook
+          if ($LASTEXITCODE -ne 0 -or $out -cne '{}') { throw 'Unexpected hook reply' }
+          .\PulseBar.ps1 -Action Uninstall
+          if (Select-String -Quiet -Path "$env:CODEX_HOME\hooks.json" -Pattern 'PulseBar') { throw 'Hook left behind' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PulseBar-Windows
+          path: PulseBar/Windows/
