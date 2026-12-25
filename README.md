@@ -1,6 +1,6 @@
 # mac-utils
 
-Two lightweight menu bar apps for Apple Silicon Macs running macOS 13 or later, built with Swift and AppKit.
+Three lightweight menu bar apps for Apple Silicon Macs running macOS 13 or later, built with Swift and AppKit.
 
 Playing RuneLite on a MacBook Neo? Switch to F-key shortcuts and fit a video beside the game, then switch back to media controls and your everyday resolution when you’re done.
 
@@ -14,10 +14,14 @@ Click **Fn** or **F1** to switch the top row between brightness and volume contr
 
 Click the diagonal arrows to switch your main display between **Default (1408 × 881)** and **More Space (2408 × 1506)**. A checkmark shows the active size. Unavailable sizes are dimmed.
 
+## <img src="docs/images/pulsebar.png" width="32" height="32" align="center" alt=""> PulseBar
+
+Follow local Codex tasks on a SidePulse Dot. Cyan means working, amber means input needed, and green marks the end of a turn. Adjust brightness or play the **Northern Lights** demo from the menu bar. [Setup and controls](PulseBar/README.md) · [Windows companion](PulseBar/Windows/README.md)
+
 ## Install or build
 
 Unzip the app, move it to **Applications**, and open it. PixelShift enables **Open at Login** on first launch. You can change it from the menu or approve it in System Settings if prompted.
 
-With Xcode Command Line Tools installed, run `zsh build.sh` to create both apps and their ad-hoc signed ZIPs in `build/`.
+With Xcode Command Line Tools installed, run `zsh build.sh` to create all three apps and their ad-hoc signed ZIPs in `build/`.
 
 [Releases](https://github.com/MitchellStride/mac-utils/releases)

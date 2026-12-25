@@ -22,6 +22,12 @@ jobs:
         with:
           name: PixelShift-Apple-Silicon
           path: build/PixelShift-Apple-Silicon.zip
+      - name: Check PulseBar
+        run: zsh PulseBar/test.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PulseBar-Apple-Silicon
+          path: build/PulseBar-Apple-Silicon.zip
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build
@@ -39,4 +45,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" release/*.zip --prerelease --title "mac-utils $TAG" --notes "Apple Silicon macOS build. Ad-hoc signed, not notarized. Includes Function Keys and PixelShift."
+        run: gh release create "$TAG" release/*.zip --prerelease --title "mac-utils $TAG" --notes "Apple Silicon macOS build. Ad-hoc signed, not notarized. Includes Function Keys, PixelShift and PulseBar."

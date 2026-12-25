@@ -9,7 +9,7 @@ build_app() {
     cp "$project/AppIcon.icns" "$app/Contents/Resources/AppIcon.icns"
     cp "$project/Info.plist" "$app/Contents/Info.plist"
     xcrun swiftc -O -target arm64-apple-macos13.0 -module-cache-path "$PWD/build/module-cache" \
-        "$project/$project.swift" -o "$app/Contents/MacOS/$project"
+        "$project"/*.swift -o "$app/Contents/MacOS/$project"
     codesign --force --sign - "$app"
     codesign --verify --strict "$app"
     plutil -lint "$app/Contents/Info.plist"
@@ -19,3 +19,4 @@ build_app() {
 
 build_app FunctionKeys "Function Keys" Function-Keys-Apple-Silicon.zip
 build_app PixelShift PixelShift PixelShift-Apple-Silicon.zip
+build_app PulseBar PulseBar PulseBar-Apple-Silicon.zip
