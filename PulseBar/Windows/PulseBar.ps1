@@ -96,7 +96,7 @@ try {
     $steps = switch ($Action) {
         Working { '#00DBFF #03163D'; 'roll 1800ms'; 'repeat' }
         Waiting { 'off'; '#FF9200 1600ms pulse'; 'repeat' }
-        Done    { '#2DE47A 300ms ease'; '#2DE47A 6s none'; 'off 2s ease' }
+        Done    { 'off'; '#00FF00 400ms ease'; '#00FF00 6s none'; 'off 1600ms ease' }
         Off     { 'off' }
         Demo    {
             'off'; '#00DBFF #03163D 1s ease'; 'roll 2s'; '#F54189 #FFAC22 1s ease'

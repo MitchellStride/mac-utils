@@ -25,7 +25,8 @@ enum Light: String, CaseIterable {
         case .waiting:
             body = "off\n#FF940D 1600ms pulse\nrepeat"
         case .done:
-            body = "#29E98B 400ms ease\n#29E98B 6s none\noff 1600ms ease"
+            // Clear the rolling cyan before fading up so the transition stays pure green.
+            body = "off\n#00FF00 400ms ease\n#00FF00 6s none\noff 1600ms ease"
         case .demo:
             body = """
             off

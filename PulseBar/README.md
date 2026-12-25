@@ -18,7 +18,7 @@ A two-dot menu bar controller for [SidePulse Dot](https://sidepulse.io/). It run
 | --- | --- | --- |
 | Cyan rolling over dark blue | Working | UserPromptSubmit or resuming after approval |
 | Amber pulse | Needs input | PermissionRequest or manual waiting signal |
-| Green fading to dark | Turn ended | Stop |
+| Pure green (`#00FF00`) fading to dark | Turn ended | Stop |
 | Dark | Idle or paused | Interrupt, SessionEnd or expiration |
 
 Green means the turn ended. It cannot verify whether a build passed. With multiple active sessions, waiting takes priority over working, then finished. Finished lasts eight seconds. Working and waiting expire after an hour without a fresh signal. Brightness starts at 35%. A preview temporarily takes precedence over automation.

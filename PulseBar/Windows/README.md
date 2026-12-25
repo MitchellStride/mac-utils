@@ -14,7 +14,7 @@ To follow local Codex turns, run `.\PulseBar.ps1 -Action Install`. Restart Codex
 | --- | --- |
 | Cyan roll | Prompt submitted or tool finished |
 | Amber pulse | Permission requested |
-| Green fading to dark | Turn ended |
+| Pure green (`#00FF00`) fading to dark | Turn ended |
 | Off | Turn interrupted |
 
 Use `.\PulseBar.ps1 -Action Off` to stop a pattern. For a dimmer preview, try `.\PulseBar.ps1 -Action Demo -Brightness 15`. Hooks use 35% brightness. They discard input, make no approval decisions and skip an absent device. The most recent event wins across sessions. Active tools can interrupt a manual pattern.

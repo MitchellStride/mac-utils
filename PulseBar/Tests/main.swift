@@ -25,6 +25,9 @@ for light in Light.allCases {
     }
 }
 assert(Light.working.program(percent: 35).hasPrefix("brightness 89\n"))
+assert(Light.working.program(percent: 35).contains("#00D7FF #02153B\nroll 2s"))
+assert(Light.done.program(percent: 35) ==
+       "brightness 89\noff\n#00FF00 400ms ease\n#00FF00 6s none\noff 1600ms ease\n")
 assert(!Light.demo.program(percent: 20).contains("repeat"))
 func reject(_ fn: () throws -> Void) { do { try fn(); fatalError("Should have failed") } catch {} }
 reject { try dot.send(String(repeating: "x", count: 513)) }
