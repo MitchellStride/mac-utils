@@ -1,0 +1,31 @@
+{
+  "animations": {
+    "blocked_error": "custom:fast-amber",
+    "completed": "custom:pure-green-fade",
+    "idle_ready": "idle-pulse",
+    "lid_closed": "lid-closed",
+    "lid_open": "lid-open",
+    "long_task_progress": "custom:slow-purple",
+    "tool_running": "custom:slow-purple",
+    "unknown": "idle-pulse",
+    "waiting_for_input": "custom:fast-amber",
+    "working": "custom:slow-purple"
+  },
+  "custom_animations": {
+    "custom:fast-amber": {
+      "name": "Fast Amber",
+      "program": "#FF9200 200ms none\noff 300ms none\nrepeat"
+    },
+    "custom:pure-green-fade": {
+      "name": "Pure Green Fade",
+      "program": "off\n#00FF00 400ms ease\n#00FF00 6s none\noff 1600ms ease"
+    },
+    "custom:slow-purple": {
+      "name": "Slow Purple",
+      "program": "off\n#9600FF 2400ms pulse\nrepeat"
+    }
+  },
+  "format": "sidepulse-animation-profile",
+  "name": "Purple Focus",
+  "version": 1
+}
